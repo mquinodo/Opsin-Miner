@@ -785,3 +785,7 @@ $Rscript $script/analysis_plots.R $out/04_coverage/0.coverage-ALL.tsv $out/05_ha
 
 rm -rf $out/temp $out/03_variants/0.variants-rare.tsv $out/03_variants/0.variants-all.tsv
 
+echo ""
+echo "All steps are completed!"
+echo ""
+

@@ -34,7 +34,7 @@ Option | Value  | Description
 --- | --- | ---
 --script | STRING | Folder where the scripts are (e.g. /home/user/Opsin-Miner-main)
 --out | STRING | Folder for outputs
---input | STRING | Tab-delimited text file with 2 or 3 columns: ID, BAM/CRAM file or forward FASTQ file and eventually reverse FASTQ file
+--input | STRING | Tab-delimited text file with 2 or 3 columns: ID (should not contain "."), BAM/CRAM file or forward FASTQ file and eventually reverse FASTQ file
 --config | STRING | Configuration text file containing path to executables
 --fastq | STRING | To be used for the analysis FASTQ files (use either --fastq or --bam-cram)
 --bam-cram | STRING | To be used for the analysis BAM or CRAM files (use either --fastq or --bam-cram)

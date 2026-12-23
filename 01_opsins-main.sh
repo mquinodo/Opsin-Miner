@@ -367,7 +367,7 @@ if [ ! -f "$out/00_raw-sequences/0.region.${normauto}.${normX}.bed" ]; then
 	rm -f $out/temp/region.grep.temp1.fa
 	touch $out/temp/region.grep.temp1.fa
 	while read p; do
-	  samtools faidx $ref1 $p | grep -v ">" >> $out/temp/region.grep.temp1.fa
+	  $samtools faidx $ref1 $p | grep -v ">" >> $out/temp/region.grep.temp1.fa
 	done <$file.exons.sel.pro.bed
 
 	# split in 30 bp regions
@@ -499,13 +499,13 @@ then
 		if [ ! -f $out/00_raw-sequences/$pat.sel.fastq.gz ]
 		then
 			if [ ! -z "${hg38}" ]; then
-				samtools view -h -M -L $out/00_raw-sequences/0.region.hg38.${normauto}.${normX}.bed ${bams[$i]} > $out/00_raw-sequences/${pat}.sam
+				$samtools view -h -M -L $out/00_raw-sequences/0.region.hg38.${normauto}.${normX}.bed ${bams[$i]} > $out/00_raw-sequences/${pat}.sam
 			fi
 			if [ -z "${hg38}" ]; then
-				samtools view -h -M -L $out/00_raw-sequences/0.region.${normauto}.${normX}.bed ${bams[$i]} > $out/00_raw-sequences/${pat}.sam
+				$samtools view -h -M -L $out/00_raw-sequences/0.region.${normauto}.${normX}.bed ${bams[$i]} > $out/00_raw-sequences/${pat}.sam
 			fi
-			samtools view -bS $out/00_raw-sequences/${pat}.sam  > $out/00_raw-sequences/${pat}.bam
-			samtools sort -o $out/00_raw-sequences/${pat}.sort.bam -n $out/00_raw-sequences/${pat}.bam 
+			$samtools view -bS $out/00_raw-sequences/${pat}.sam  > $out/00_raw-sequences/${pat}.bam
+			$samtools sort -o $out/00_raw-sequences/${pat}.sort.bam -n $out/00_raw-sequences/${pat}.bam 
 			bedtools bamtofastq -i $out/00_raw-sequences/${pat}.sort.bam -fq $out/00_raw-sequences/${pat}.1.fq -fq2 $out/00_raw-sequences/${pat}.2.fq >/dev/null 2>&1
 
 			bash $script/data/bbmap/bbmerge.sh in1=$out/00_raw-sequences/$pat.1.fq in2=$out/00_raw-sequences/$pat.2.fq out=$out/00_raw-sequences/$pat.merge.fq outu=$out/00_raw-sequences/$pat.nomerge.fq  >/dev/null 2>&1
